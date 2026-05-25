@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qaydan — Digital Indie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #22181C;
+  --ink-deep: #120C0F;
+  --paper: #F6E8EA;
+  --paper2: #EDD8DC;
+  --accent: #F45B69;
+  --accent-dark: #C13A47;
+  --mid: #3C2E34;
+  --muted: #8A6E74;
+  --line: rgba(34,24,28,0.12);
+  --line-light: rgba(34,24,28,0.07);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s;
+  mix-blend-mode: multiply;
+}
+.cursor.big { width: 44px; height: 44px; opacity: 0.25; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 3.5rem;
+  background: rgba(246,232,234,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.nav-mark {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav-mark span { color: var(--accent); }
+
+.nav-right { display: flex; gap: 2.5rem; align-items: center; }
+
+.nav-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F45B69;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--ink-deep); }
+
+.nav-cta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.65rem 1.5rem;
+  text-decoration: none;
+  transition: background 0.2s;
+  border-radius: 2px;
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-left {
+  padding: 12rem 3.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-right: 1px solid var(--line);
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F45B69;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 3rem;
+  color: var(--ink-deep);
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: #F45B69;
+  line-height: 1.85;
+  max-width: 380px;
+  font-weight: 300;
+}
+
+.hero-right {
+  padding: 12rem 3.5rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3rem;
+  background: #1A1400;
+}
+
+.hero-stat-row { display: flex; flex-direction: column; gap: 0; }
+
+.hero-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(246,232,234,0.08);
+}
+.hero-stat:last-child { border-bottom: none; }
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.stat-l {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246,232,234,0.4);
+  line-height: 1.6;
+}
+
+.hero-scroll {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(246,232,234,0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+.hero-scroll::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--accent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%,100% { width: 40px; opacity: 1; }
+  50% { width: 70px; opacity: 0.4; }
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  background: var(--mid);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-inner span {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(246,232,234,0.3);
+  padding: 0 2.5rem;
+}
+
+.marquee-inner span.dot {
+  color: var(--accent);
+  font-style: normal;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  vertical-align: middle;
+  padding: 0 0.5rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 3.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #F45B69;
+}
+
+.section-title-sm {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ── PROJECT ROW ── */
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  min-height: 540px;
+}
+
+.project-row.reverse { direction: rtl; }
+.project-row.reverse > * { direction: ltr; }
+
+.project-visual {
+  overflow: hidden;
+  position: relative;
+  background: var(--paper2);
+  border-right: 1px solid var(--line);
+}
+
+.project-row.reverse .project-visual {
+  border-right: none;
+  border-left: 1px solid var(--line);
+}
+
+.project-visual-logo {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0D0A00 60%, #2A1F00 100%);
+  border: none;
+}
+
+.project-visual-logo img {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+
+.project-info {
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--paper);
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.project-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F45B69;
+}
+
+.project-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.project-badge.live { color: #2E6B4A; background: rgba(46,107,74,0.08); }
+.project-badge.beta { color: var(--accent); }
+.project-badge.client { color: #F45B69; }
+
+.project-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+  color: var(--ink-deep);
+}
+.project-name em { font-style: italic; color: var(--accent); }
+
+.project-desc {
+  font-size: 0.88rem;
+  color: #F45B69;
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 420px;
+  margin-bottom: 2rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 2.5rem;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F45B69;
+  border: 1px solid rgba(244,91,105,0.3);
+  padding: 0.25rem 0.7rem;
+  border-radius: 2px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+  text-decoration: none;
+  transition: gap 0.25s, color 0.2s;
+}
+.project-link::after { content: '↗'; font-size: 0.85rem; }
+.project-link:hover { gap: 1.25rem; color: var(--accent); }
+
+/* ── AUTO CAROUSEL ── */
+.auto-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper2);
+}
+
+.auto-carousel .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.auto-carousel .slide.active { opacity: 1; }
+
+.auto-carousel .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.carousel-dots .dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(246,232,234,0.35);
+  transition: background 0.3s, transform 0.3s;
+}
+.carousel-dots .dot.active { background: var(--accent); transform: scale(1.4); }
+
+/* ── WEBSITES ── */
+.websites-section { border-bottom: 1px solid var(--line); }
+
+.websites-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.websites-intro-left {
+  padding: 4.5rem 3.5rem;
+  border-right: 1px solid var(--line);
+  background: var(--ink-deep);
+}
+
+.websites-intro-right {
+  padding: 4.5rem 3.5rem;
+  display: flex;
+  align-items: flex-end;
+  background: var(--paper);
+}
+
+.websites-big-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+}
+.websites-big-title em { font-style: italic; color: var(--accent); }
+
+.websites-desc {
+  font-size: 0.9rem;
+  color: #F45B69;
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 380px;
+}
+
+.websites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.site-card {
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  background: var(--paper2);
+}
+.site-card:last-child { border-right: none; }
+
+.site-thumb {
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+}
+
+.site-info {
+  padding: 1.75rem;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.site-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+  color: var(--ink-deep);
+}
+
+.site-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F45B69;
+}
+
+.site-hover-line {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 3px;
+  background: var(--accent);
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.site-card:hover .site-hover-line { width: 100%; }
+
+/* ── ABOUT ── */
+.about-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-left {
+  padding: 5.5rem 3.5rem;
+  border-right: 1px solid var(--line);
+  background: var(--accent);
+}
+
+.about-left h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  color: var(--paper);
+}
+.about-left h2 em { font-style: italic; color: var(--ink-deep); }
+
+.about-left p {
+  font-size: 0.92rem;
+  color: rgba(246,232,234,0.75);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 400px;
+}
+
+.about-right {
+  padding: 5.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  background: var(--ink-deep);
+}
+
+.about-point {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(246,232,234,0.07);
+}
+.about-point:first-child { padding-top: 0; }
+.about-point:last-child { border-bottom: none; padding-bottom: 0; }
+
+.about-point-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.about-point-text h4 {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--paper);
+  margin-bottom: 0.3rem;
+}
+
+.about-point-text p {
+  font-size: 0.8rem;
+  color: rgba(246,232,234,0.4);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 8rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.cta-bg-text {
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 20vw;
+  font-weight: 700;
+  color: rgba(244,91,105,0.06);
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.cta-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F45B69;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.cta-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+.cta-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  max-width: 750px;
+  color: var(--ink-deep);
+}
+.cta-headline em { font-style: italic; color: var(--accent); }
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-dark {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--ink-deep);
+  color: var(--paper);
+  padding: 1rem 2.25rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+  border-radius: 2px;
+}
+.btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink);
+  padding: 1rem 2.25rem;
+  text-decoration: none;
+  border: 1px solid rgba(244,91,105,0.3);
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+  border-radius: 2px;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ink-deep);
+}
+
+.footer-mark {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246,232,234,0.3);
+}
+.footer-mark span { color: var(--accent); }
+
+
+/* ── CATEGORY BANNERS ── */
+.cat-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.cat-banner-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.cat-banner-type {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--paper);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.cat-banner-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(246,232,234,0.35);
+}
+
+.cat-banner-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+
+.cat-banner-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 100px;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.up { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .nav-right .nav-link { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 8rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--line); }
+  .hero-right { padding: 3rem 1.5rem; min-height: 320px; }
+  .section-header { padding: 1.25rem 1.5rem; }
+  .project-row { grid-template-columns: 1fr; min-height: auto; }
+  .project-row.reverse { direction: ltr; }
+  .project-visual { height: 280px; border-right: none !important; border-left: none !important; border-bottom: 1px solid var(--line); }
+  .project-visual-logo { min-height: 280px; }
+  .project-info { padding: 2rem 1.5rem; }
+  .websites-intro { grid-template-columns: 1fr; }
+  .websites-intro-left { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--line); }
+  .websites-intro-right { padding: 2rem 1.5rem; }
+  .websites-grid { grid-template-columns: 1fr; }
+  .site-card { border-right: none; border-bottom: 1px solid var(--line); }
+  .about-strip { grid-template-columns: 1fr; }
+  .about-left { padding: 3rem 1.5rem; border-right: none; }
+  .about-right { padding: 3rem 1.5rem; }
+  .cta-section { padding: 5rem 1.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-mark">Qaydan<span>.</span></div>
+  <div class="nav-right">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="https://wa.me/60129820407" class="nav-cta" target="_blank">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">KL, Malaysia · Available for projects</div>
+    <h1 class="hero-name reveal">Digital<em>Indie.</em></h1>
+    <p class="hero-desc reveal">I build websites, web apps, AI tools, and mobile apps — from scratch, solo, for Malaysian businesses and their customers.</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-row reveal">
+      <div class="hero-stat">
+        <div class="stat-n">4</div>
+        <div class="stat-l">Types of digital<br>products built</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">7+</div>
+        <div class="stat-l">Projects designed<br>& launched</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">MY</div>
+        <div class="stat-l">Built for Malaysian<br>audiences</div>
+      </div>
+    </div>
+    <div class="hero-scroll reveal">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>AI Products</span><span class="dot">·</span>
+    <span>Mobile Apps</span><span class="dot">·</span>
+    <span>Web Applications</span><span class="dot">·</span>
+    <span>Business Dashboards</span><span class="dot">·</span>
+    <span>SME Websites</span><span class="dot">·</span>
+    <span>Digital Products</span><span class="dot">·</span>
+    <span>AI Products</span><span class="dot">·</span>
+    <span>Mobile Apps</span><span class="dot">·</span>
+    <span>Web Applications</span><span class="dot">·</span>
+    <span>Business Dashboards</span><span class="dot">·</span>
+    <span>SME Websites</span><span class="dot">·</span>
+    <span>Digital Products</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- OWN PRODUCTS -->
+<div id="work">
+<div class="section-header">
+  <span class="section-num">01 — Own Products</span>
+  <span class="section-title-sm">Built from zero, by me</span>
+</div>
+
+<!-- CATEGORY: AI PRODUCT -->
+<div class="cat-banner">
+  <div class="cat-banner-left">
+    <span class="cat-banner-type">AI Product</span>
+    <span class="cat-banner-sub">Conversational · Freemium SaaS</span>
+  </div>
+  <span class="cat-banner-pill">Live ↗</span>
+</div>
+<!-- IBUMASAK -->
+<div class="project-row reveal">
+  <div class="project-visual">
+    <div class="auto-carousel" data-interval="3000">
+      <div class="slide active"><img src="./images/ibumasak-hero.png" alt="ibumasak"></div>
+      <div class="slide"><img src="./images/ibumasak-hero 2.png" alt="ibumasak 2"></div>
+      <div class="slide"><img src="./images/ibumasak-hero 3.png" alt="ibumasak 3"></div>
+      <div class="carousel-dots">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </div>
+  <div class="project-info">
+    <div>
+      <div class="project-meta">
+        <span class="project-type">AI Product</span>
+        <span class="project-badge live">Live</span>
+      </div>
+      <h2 class="project-name">ibu<em>masak</em></h2>
+      <p class="project-desc">An AI cooking assistant that speaks, thinks, and scolds like a real Malaysian mak. Ask anything about recipes, techniques, or ingredients — in BM, English, or Manglish. Freemium SaaS, RM1/month subscription.</p>
+      <div class="project-tags">
+        <span class="tag">AI Chatbot</span>
+        <span class="tag">SaaS</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Vercel</span>
+        <span class="tag">Claude API</span>
+      </div>
+    </div>
+    <a href="https://ibumasak.vercel.app" target="_blank" class="project-link">View live site</a>
+  </div>
+</div>
+
+<!-- CATEGORY: MOBILE APP -->
+<div class="cat-banner">
+  <div class="cat-banner-left">
+    <span class="cat-banner-type">Mobile App</span>
+    <span class="cat-banner-sub">React Native · Marketplace</span>
+  </div>
+  <span class="cat-banner-pill" style="border-color:var(--accent2);color:var(--accent2);">Beta · June 2026</span>
+</div>
+<!-- GOGYM -->
+<div class="project-row reverse reveal">
+  <div class="project-visual">
+    <div class="project-visual-logo">
+      <img src="./images/gogym-logo.png" alt="GoGym">
+    </div>
+  </div>
+  <div class="project-info">
+    <div>
+      <div class="project-meta">
+        <span class="project-type">Mobile App</span>
+        <span class="project-badge beta">Beta · June 2026</span>
+      </div>
+      <h2 class="project-name" style="color:#1A1400;">Go<em style="color:#C9A227;">Gym</em></h2>
+      <p class="project-desc">A marketplace connecting personal trainers with clients across the Klang Valley. Built with React Native and Supabase. Trainer profiles, session booking, in-app chat, ratings — the full stack. Launching June 2026 under Sparkfit Club Co.</p>
+      <div class="project-tags">
+        <span class="tag">React Native</span>
+        <span class="tag">Marketplace</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Toyyibpay</span>
+      </div>
+    </div>
+    <span class="project-link" style="cursor:default;opacity:0.35;pointer-events:none;">Coming Soon</span>
+  </div>
+</div>
+
+<!-- CATEGORY: WEB APP -->
+<div class="cat-banner">
+  <div class="cat-banner-left">
+    <span class="cat-banner-type">Web App</span>
+    <span class="cat-banner-sub">Interactive · Gamified Learning</span>
+  </div>
+  <span class="cat-banner-pill">Live ↗</span>
+</div>
+<!-- EXCELDOJO -->
+<div class="project-row reveal">
+  <div class="project-visual">
+    <div class="auto-carousel" data-interval="3200">
+      <div class="slide active"><img src="./images/exceldojo-hero.png" alt="ExcelDojo"></div>
+      <div class="slide"><img src="./images/exceldojo-hero 2.png" alt="ExcelDojo 2"></div>
+      <div class="slide"><img src="./images/exceldojo-hero 3.png" alt="ExcelDojo 3"></div>
+      <div class="carousel-dots">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </div>
+  <div class="project-info">
+    <div>
+      <div class="project-meta">
+        <span class="project-type">Web App</span>
+        <span class="project-badge live">Live</span>
+      </div>
+      <h2 class="project-name" style="color:#1A4A2E;">Excel<em style="color:#4CAF7D;">Dojo</em></h2>
+      <p class="project-desc">Stop reading about Excel — actually learn it. An interactive web app with 90 formulas, live spreadsheet practice, game mode with XP, keyboard shortcut guides, and cheat sheets. All free, no paywalls.</p>
+      <div class="project-tags">
+        <span class="tag">Web App</span>
+        <span class="tag">Gamification</span>
+        <span class="tag">Education</span>
+        <span class="tag">Interactive</span>
+      </div>
+    </div>
+    <a href="https://qaydan.gumroad.com/l/exceldojoofficial" target="_blank" class="project-link">View on Gumroad</a>
+  </div>
+</div>
+
+<!-- CATEGORY: BUSINESS DASHBOARD -->
+<div class="cat-banner">
+  <div class="cat-banner-left">
+    <span class="cat-banner-type">Business Dashboard</span>
+    <span class="cat-banner-sub">Client Work · Data Viz</span>
+  </div>
+  <span class="cat-banner-pill" style="border-color:rgba(246,232,234,0.3);color:rgba(246,232,234,0.4);">Private</span>
+</div>
+<!-- MANDARINHIPPO -->
+<div class="project-row reverse reveal">
+  <div class="project-visual">
+    <div class="auto-carousel" data-interval="3500">
+      <div class="slide active"><img src="./images/mandarinhippo-dashboard.png" alt="MandarinHippo"></div>
+      <div class="slide"><img src="./images/mandarinhippo-dashboard 2.png" alt="MandarinHippo 2"></div>
+      <div class="slide"><img src="./images/mandarinhippo-dashboard 3.png" alt="MandarinHippo 3"></div>
+      <div class="carousel-dots">
+        <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </div>
+  <div class="project-info">
+    <div>
+      <div class="project-meta">
+        <span class="project-type">Business Dashboard</span>
+        <span class="project-badge client">Client Work</span>
+      </div>
+      <h2 class="project-name" style="color:#6B4FA0;">Mandarin<em style="color:#C9A8E8;">Hippo</em></h2>
+      <p class="project-desc">A custom CEO dashboard built for a tuition centre — student tracking, monthly growth charts, class capacity, lead pipeline, P&L summary, and payroll. Everything a tuition centre owner needs in one screen.</p>
+      <div class="project-tags">
+        <span class="tag">Dashboard</span>
+        <span class="tag">Data Viz</span>
+        <span class="tag">Client Work</span>
+        <span class="tag">Education</span>
+      </div>
+    </div>
+    <a href="https://gigtepi.github.io/mandarinhippodashboard/" target="_blank" class="project-link">View dashboard</a>
+  </div>
+</div>
+</div>
+
+<!-- WEBSITES -->
+<div id="websites" class="websites-section">
+  <div class="section-header">
+    <span class="section-num">02 — Client Websites</span>
+    <span class="section-title-sm">Demo-first, no risk for clients</span>
+  </div>
+
+  <div class="websites-intro">
+    <div class="websites-intro-left reveal">
+      <h2 class="websites-big-title">Beautiful sites<br>for Malaysian<br><em>businesses.</em></h2>
+    </div>
+    <div class="websites-intro-right reveal">
+      <p class="websites-desc">My approach: I build a real working demo of your site before you pay a single ringgit. You see it, love it, then we talk. No briefs, no long back-and-forth, no risk.</p>
+    </div>
+  </div>
+
+  <div class="websites-grid">
+    <a href="https://gigtepi.github.io/chefkecik/" target="_blank" class="site-card reveal">
+      <div class="site-thumb">
+        <div class="auto-carousel" data-interval="2800">
+          <div class="slide active"><img src="./images/chefkecik-hero.png" alt="Chef Kecik"></div>
+          <div class="slide"><img src="./images/chefkecik-hero 2.png" alt="Chef Kecik 2"></div>
+          <div class="slide"><img src="./images/chefkecik-hero 3.png" alt="Chef Kecik 3"></div>
+          <div class="slide"><img src="./images/chefkecik-hero 4.png" alt="Chef Kecik 4"></div>
+          <div class="carousel-dots">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="site-info">
+        <div class="site-name">Chef Kecik</div>
+        <div class="site-cat">F&B · Bakery & Classes</div>
+      </div>
+      <div class="site-hover-line"></div>
+    </a>
+
+    <a href="https://manisbys.vercel.app/" target="_blank" class="site-card reveal">
+      <div class="site-thumb">
+        <div class="auto-carousel" data-interval="3100">
+          <div class="slide active"><img src="./images/manisbys-hero.png" alt="ManisByS"></div>
+          <div class="slide"><img src="./images/manisbys-hero 2.png" alt="ManisByS 2"></div>
+          <div class="slide"><img src="./images/manisbys-hero 3.png" alt="ManisByS 3"></div>
+          <div class="carousel-dots">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="site-info">
+        <div class="site-name">ManisByS</div>
+        <div class="site-cat">F&B · Dessert Tables & Cakes</div>
+      </div>
+      <div class="site-hover-line"></div>
+    </a>
+
+    <a href="https://gigtepi.github.io/seriheza/" target="_blank" class="site-card reveal">
+      <div class="site-thumb">
+        <div class="auto-carousel" data-interval="3300">
+          <div class="slide active"><img src="./images/seriheza-hero.png" alt="SeriHeza"></div>
+          <div class="slide"><img src="./images/seriheza-hero 2.png" alt="SeriHeza 2"></div>
+          <div class="slide"><img src="./images/seriheza-hero 3.png" alt="SeriHeza 3"></div>
+          <div class="carousel-dots">
+            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="site-info">
+        <div class="site-name">SeriHeza</div>
+        <div class="site-cat">Wedding Planner · Shah Alam</div>
+      </div>
+      <div class="site-hover-line"></div>
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="about-strip">
+  <div class="about-left reveal">
+    <h2>Why hire me<br>over an <em>agency?</em></h2>
+    <p>Agencies charge RM5,000–20,000 and assign a junior to your project. I build it myself, faster, cheaper — and I've shipped real AI products and apps, not just static sites.</p>
+  </div>
+  <div class="about-right reveal">
+    <div class="about-point">
+      <div class="about-point-num">01</div>
+      <div class="about-point-text">
+        <h4>You see it before you pay</h4>
+        <p>I build a real working demo of your site first. No commitment, no deposit needed upfront. You only pay when you love it.</p>
+      </div>
+    </div>
+    <div class="about-point">
+      <div class="about-point-num">02</div>
+      <div class="about-point-text">
+        <h4>I've built real products myself</h4>
+        <p>ibumasak is a live AI SaaS. GoGym is a real mobile app. That experience goes into every client site I make.</p>
+      </div>
+    </div>
+    <div class="about-point">
+      <div class="about-point-num">03</div>
+      <div class="about-point-text">
+        <h4>Fast, direct, no middlemen</h4>
+        <p>You talk directly to the person building your site. Most projects delivered within a week. No account managers, no lengthy briefs.</p>
+      </div>
+    </div>
+    <div class="about-point">
+      <div class="about-point-num">04</div>
+      <div class="about-point-text">
+        <h4>100% local understanding</h4>
+        <p>I know how Malaysian SMEs operate, how Malaysian customers behave online, and what actually converts here.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section reveal">
+  <div class="cta-bg-text">Talk.</div>
+  <div class="cta-eyebrow">Ready to build?</div>
+  <h2 class="cta-headline">Let's build your<br><em>website.</em></h2>
+  <div class="cta-buttons">
+    <a href="https://wa.me/60129820407" class="btn-dark" target="_blank">WhatsApp Me →</a>
+    <a href="mailto:qayyumbusinessrelation@gmail.com" class="btn-ghost">Send Email</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">Qaydan<span>.</span> · KL, Malaysia</div>
+  <div class="footer-mark" style="font-size:0.62rem;">+60 12-982 0407 · Built by me, obviously.</div>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+document.querySelectorAll('.auto-carousel').forEach(carousel => {
+  const slides = carousel.querySelectorAll('.slide');
+  const dots = carousel.querySelectorAll('.dot');
+  const interval = parseInt(carousel.dataset.interval) || 3000;
+  let current = 0;
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+  setInterval(() => goTo(current + 1), interval);
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
